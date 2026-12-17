@@ -41,7 +41,7 @@ export const en = {
       },
       structural: {
         title: "Structural Heart",
-        items: ["TAVR/TAVI", "Transcaval Access", "BASILICA — leaflet laceration to prevent coronary obstruction during TAVR", "SESAME — transcatheter septal myotomy to relieve LV outflow obstruction (HCM, TMVR/TAVR)", "Balloon Aortic Valvuloplasty", "MitraClip/TEER", "Tricuspid Interventions", "ASD/PFO Closure", "Left Atrial Appendage Closure (Watchman)", "Alcohol Septal Ablation"],
+        items: ["TAVR/TAVI", "Transcaval Access", "BASILICA (Coronary Obstruction Prevention)", "SESAME (Transcatheter Septal Myotomy)", "Balloon Aortic Valvuloplasty", "MitraClip/TEER", "Tricuspid Interventions", "ASD/PFO Closure", "Left Atrial Appendage Closure (Watchman)", "Alcohol Septal Ablation"],
       },
       hemodynamic: {
         title: "Hemodynamic Support",
