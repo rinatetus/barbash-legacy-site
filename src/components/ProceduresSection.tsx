@@ -1,6 +1,7 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Stethoscope, HeartPulse, Activity, CircleDot, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { procedureIcons } from "@/components/ProcedureIcons";
 
 export default function ProceduresSection() {
   const { ref, isVisible } = useScrollAnimation();
@@ -8,11 +9,11 @@ export default function ProceduresSection() {
 
   const cats = t.procedures.categories;
   const categories = [
-    { icon: Stethoscope, ...cats.diagnostic },
-    { icon: HeartPulse, ...cats.coronary },
-    { icon: Activity, ...cats.structural },
-    { icon: CircleDot, ...cats.hemodynamic },
-    { icon: ArrowRight, ...cats.peripheral },
+    { icon: Stethoscope, itemIcons: procedureIcons.diagnostic, ...cats.diagnostic },
+    { icon: HeartPulse, itemIcons: procedureIcons.coronary, ...cats.coronary },
+    { icon: Activity, itemIcons: procedureIcons.structural, ...cats.structural },
+    { icon: CircleDot, itemIcons: procedureIcons.hemodynamic, ...cats.hemodynamic },
+    { icon: ArrowRight, itemIcons: procedureIcons.peripheral, ...cats.peripheral },
   ];
 
   return (
@@ -41,12 +42,19 @@ export default function ProceduresSection() {
               <cat.icon className="w-6 h-6 sm:w-7 sm:h-7 text-cardiac mb-3 sm:mb-4" />
               <h3 className="font-display text-base sm:text-lg text-white mb-3 sm:mb-4">{cat.title}</h3>
               <ul className="space-y-1.5">
-                {cat.items.map((item, j) => (
-                  <li key={j} className="text-xs font-body text-white/70 flex items-start gap-2">
-                    <span className="w-1 h-1 rounded-full bg-cardiac flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
+                {cat.items.map((item, j) => {
+                  const ItemIcon = cat.itemIcons[j];
+                  return (
+                    <li key={j} className="text-xs font-body text-white/70 flex items-start gap-2">
+                      {ItemIcon ? (
+                        <ItemIcon className="w-[18px] h-[18px] flex-shrink-0 -my-px" />
+                      ) : (
+                        <span className="w-1 h-1 rounded-full bg-cardiac flex-shrink-0 mt-1.5" />
+                      )}
+                      {item}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
