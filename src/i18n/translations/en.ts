@@ -96,6 +96,7 @@ export const en = {
       { year: "2009–11", title: "NIH Fellowship", desc: "NHLBI, National Institutes of Health, Bethesda, MD — Cardiovascular Intervention Program" },
       { year: "2011–13", title: "Interventional Fellowship", desc: "MedStar–Cleveland Clinic, Georgetown University, Washington DC. ECFMG Certified (USMLE Steps 1, 2, 3)." },
       { year: "Present", title: "Director, Cath Lab Services", desc: "Leviev Heart Center, Sheba Medical Center" },
+      { year: "Present", title: "Head, Department of Cardiology", desc: "Gray Faculty of Medical & Health Sciences, Tel Aviv University" },
       { year: "Present", title: "Associate Professor", desc: "Sackler Faculty of Medicine, Tel Aviv University" },
       { year: "Present", title: "Chair", desc: "Working Group on Interventional Cardiology, Israel Heart Society" },
     ],
