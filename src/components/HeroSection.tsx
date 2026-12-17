@@ -35,16 +35,16 @@ export default function HeroSection() {
 
       <div ref={ref} className={`relative z-10 text-center max-w-6xl mx-auto transition-all duration-1000 pt-16 sm:pt-0 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
 
-        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.05] text-navy-heading mb-3 sm:mb-4">
+        <p className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.05] text-navy-heading mb-3 sm:mb-4">
           {t.hero.slogan1}
-        </h1>
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] mb-6 sm:mb-8">
-          <span className="text-cardiac-gradient italic">{t.hero.slogan2}</span>
-        </h2>
-
-        <p className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-navy-heading tracking-wide mb-2 sm:mb-3">
-          {t.hero.name}
         </p>
+        <p className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] mb-6 sm:mb-8">
+          <span className="text-cardiac-gradient italic">{t.hero.slogan2}</span>
+        </p>
+
+        <h1 className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-navy-heading tracking-wide mb-2 sm:mb-3">
+          {t.hero.name}
+        </h1>
 
         <p className="font-display text-sm sm:text-base md:text-lg lg:text-xl text-primary tracking-[0.06em] sm:tracking-[0.08em] uppercase mb-1.5 sm:mb-2 px-2">
           {t.hero.title}
@@ -52,6 +52,14 @@ export default function HeroSection() {
         <p className="font-body text-xs sm:text-sm md:text-base text-muted-foreground tracking-[0.08em] sm:tracking-[0.1em] uppercase mb-3 sm:mb-4 px-2">
           {t.hero.institution}
         </p>
+        <ul className="mx-auto max-w-3xl mb-5 sm:mb-6 px-2 space-y-1 sm:space-y-1.5">
+          {t.hero.credentials.map((c, i) => (
+            <li key={i} className="font-body text-[11px] sm:text-xs md:text-sm text-navy-heading/80 tracking-[0.04em] flex items-center justify-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-cardiac flex-shrink-0" aria-hidden="true" />
+              <span>{c}</span>
+            </li>
+          ))}
+        </ul>
 
         <div className="relative inline-block mb-10 sm:mb-16">
           <div className="absolute inset-0 bg-primary/8 rounded-lg -m-2 sm:-m-3" />

@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://rinatetus.github.io/barbash-legacy-site/sitemap.xml

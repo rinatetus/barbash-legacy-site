@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function Footer() {
@@ -23,13 +24,13 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-6">
             {links.map((l) => (
-              <a
+              <Link
                 key={l.href + l.label}
-                href={l.href}
+                to={l.href === "#" ? "/" : `/${l.href}`}
                 className="text-[10px] sm:text-xs text-muted-foreground hover:text-primary transition-colors font-body uppercase tracking-wider"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
           </div>
 

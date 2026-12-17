@@ -1,19 +1,22 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Stethoscope, HeartPulse, Activity, CircleDot, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { Link } from "react-router-dom";
 import { procedureIcons } from "@/components/ProcedureIcons";
+import { articleLabels, getArticleFor } from "@/content/procedureArticles";
 
 export default function ProceduresSection() {
   const { ref, isVisible } = useScrollAnimation();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const labels = articleLabels[lang];
 
   const cats = t.procedures.categories;
   const categories = [
-    { icon: Stethoscope, itemIcons: procedureIcons.diagnostic, ...cats.diagnostic },
-    { icon: HeartPulse, itemIcons: procedureIcons.coronary, ...cats.coronary },
-    { icon: Activity, itemIcons: procedureIcons.structural, ...cats.structural },
-    { icon: CircleDot, itemIcons: procedureIcons.hemodynamic, ...cats.hemodynamic },
-    { icon: ArrowRight, itemIcons: procedureIcons.peripheral, ...cats.peripheral },
+    { key: "diagnostic" as const, icon: Stethoscope, itemIcons: procedureIcons.diagnostic, ...cats.diagnostic },
+    { key: "coronary" as const, icon: HeartPulse, itemIcons: procedureIcons.coronary, ...cats.coronary },
+    { key: "structural" as const, icon: Activity, itemIcons: procedureIcons.structural, ...cats.structural },
+    { key: "hemodynamic" as const, icon: CircleDot, itemIcons: procedureIcons.hemodynamic, ...cats.hemodynamic },
+    { key: "peripheral" as const, icon: ArrowRight, itemIcons: procedureIcons.peripheral, ...cats.peripheral },
   ];
 
   return (
@@ -44,6 +47,7 @@ export default function ProceduresSection() {
               <ul className="space-y-1.5">
                 {cat.items.map((item, j) => {
                   const ItemIcon = cat.itemIcons[j];
+                  const article = getArticleFor(cat.key, j);
                   return (
                     <li key={j} className="text-xs font-body text-white/70 flex items-start gap-2">
                       {ItemIcon ? (
@@ -51,7 +55,17 @@ export default function ProceduresSection() {
                       ) : (
                         <span className="w-1 h-1 rounded-full bg-cardiac flex-shrink-0 mt-1.5" />
                       )}
-                      {item}
+                      {article ? (
+                        <Link
+                          to={`/procedures/${article.slug}`}
+                          title={labels.readMore}
+                          className="underline decoration-dotted decoration-white/40 underline-offset-[3px] hover:text-white hover:decoration-cardiac transition-colors"
+                        >
+                          {item}
+                        </Link>
+                      ) : (
+                        item
+                      )}
                     </li>
                   );
                 })}
