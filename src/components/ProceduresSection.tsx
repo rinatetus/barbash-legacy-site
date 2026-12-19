@@ -1,18 +1,22 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Stethoscope, HeartPulse, Activity, CircleDot, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { Link } from "react-router-dom";
+import { procedureIcons } from "@/components/ProcedureIcons";
+import { articleLabels, getArticleFor } from "@/content/procedureArticles";
 
 export default function ProceduresSection() {
   const { ref, isVisible } = useScrollAnimation();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const labels = articleLabels[lang];
 
   const cats = t.procedures.categories;
   const categories = [
-    { icon: Stethoscope, ...cats.diagnostic },
-    { icon: HeartPulse, ...cats.coronary },
-    { icon: Activity, ...cats.structural },
-    { icon: CircleDot, ...cats.hemodynamic },
-    { icon: ArrowRight, ...cats.peripheral },
+    { key: "diagnostic" as const, icon: Stethoscope, itemIcons: procedureIcons.diagnostic, ...cats.diagnostic },
+    { key: "coronary" as const, icon: HeartPulse, itemIcons: procedureIcons.coronary, ...cats.coronary },
+    { key: "structural" as const, icon: Activity, itemIcons: procedureIcons.structural, ...cats.structural },
+    { key: "hemodynamic" as const, icon: CircleDot, itemIcons: procedureIcons.hemodynamic, ...cats.hemodynamic },
+    { key: "peripheral" as const, icon: ArrowRight, itemIcons: procedureIcons.peripheral, ...cats.peripheral },
   ];
 
   return (
@@ -41,12 +45,30 @@ export default function ProceduresSection() {
               <cat.icon className="w-6 h-6 sm:w-7 sm:h-7 text-cardiac mb-3 sm:mb-4" />
               <h3 className="font-display text-base sm:text-lg text-white mb-3 sm:mb-4">{cat.title}</h3>
               <ul className="space-y-1.5">
-                {cat.items.map((item, j) => (
-                  <li key={j} className="text-xs font-body text-white/70 flex items-start gap-2">
-                    <span className="w-1 h-1 rounded-full bg-cardiac flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
+                {cat.items.map((item, j) => {
+                  const ItemIcon = cat.itemIcons[j];
+                  const article = getArticleFor(cat.key, j);
+                  return (
+                    <li key={j} className="text-xs font-body text-white/70 flex items-start gap-2">
+                      {ItemIcon ? (
+                        <ItemIcon className="w-[18px] h-[18px] flex-shrink-0 -my-px" />
+                      ) : (
+                        <span className="w-1 h-1 rounded-full bg-cardiac flex-shrink-0 mt-1.5" />
+                      )}
+                      {article ? (
+                        <Link
+                          to={`/procedures/${article.slug}`}
+                          title={labels.readMore}
+                          className="underline decoration-dotted decoration-white/40 underline-offset-[3px] hover:text-white hover:decoration-cardiac transition-colors"
+                        >
+                          {item}
+                        </Link>
+                      ) : (
+                        item
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
